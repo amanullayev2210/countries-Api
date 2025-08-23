@@ -13,7 +13,8 @@ const ElmodeText = document.getElementById("js-mode_text")
 const ElanimationLoading = document.getElementById("js-loading");
 const Elhtml = document.getElementById("html");
 
-let COUNTRIES_URL = "https://restcountries.com/v3.1/all";
+let COUNTRIES_URL = "https://restcountries.com/v3.1/all?fields=name,capital,flags,region,population,languages,currencies,languages,tld,borders";
+let BASE_URL = "https://restcountries.com/v3.1/all"
 let mode_data = localStorage.getItem("data") === "true";
 let ErrorImg = document.createElement("img");
 
@@ -41,7 +42,8 @@ async function getData(url) {
   try {
     let res = await fetch(url);
     let data = await res.json();
-    data = data.slice(0, 248);
+    // data = data.slice(0, 248);
+    console.log(data);
     ErrorImg.remove(true);
     renderList(data, elRenderList);
     countryAllInfo(data);
@@ -57,7 +59,7 @@ function search() {
   elForm.addEventListener("submit", (evt) => {
     evt.preventDefault();
     let searchValue = elSearch.value;
-    let SEARCH_URL = COUNTRIES_URL.replace("all", `name/${searchValue}`);
+    let SEARCH_URL = BASE_URL.replace("all", `name/${searchValue}`);
     if (searchValue === "") {
       getData(COUNTRIES_URL);
     } else {
@@ -72,7 +74,7 @@ function filterRegion() {
   elSelect.addEventListener("change", (evt) => {
     evt.preventDefault();
     let selectValue = elSelect.value;
-    let SELECT_URL = COUNTRIES_URL.replace("all", `region/${selectValue}`);
+    let SELECT_URL = BASE_URL.replace("all", `region/${selectValue}`);
     if (selectValue === "all") {
       getData(COUNTRIES_URL);
     } else {

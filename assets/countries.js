@@ -105,7 +105,7 @@ function countyrAllRender(piece, node) {
   allDataClone.querySelector(".js-country-img").alt = piece.flags.alt?.trim() || "Unknown";
   allDataClone.querySelector(".js-country-name").textContent = piece.name.common?.trim() || "Unknown";
   allDataClone.querySelector(".js-nativname").textContent = 
-  piece.altSpellings[2] ||
+  // piece.altSpellings[2] ||
   piece.name.nativeName.eng?.common?.trim() ||
   piece.name.official?.trim() ||
   piece.name.nativeName.uzb?.official?.trim() || 
@@ -114,9 +114,9 @@ function countyrAllRender(piece, node) {
   allDataClone.querySelector(".js-population").textContent = piece.population ? new Intl.NumberFormat('en-US').format(piece.population) : "Unknown";
   allDataClone.querySelector(".js-region").textContent = piece.region?.trim() || "Unknown";
   allDataClone.querySelector(".js-subregion").textContent = piece.subregion?.trim() || "Unknown";
-  allDataClone.querySelector(".js-capital").textContent = piece.capital;
-  allDataClone.querySelector(".js-domain").textContent = piece.tld;
-  allDataClone.querySelector(".js-currencies").textContent = piece.currencies.UZS?.name || piece.fifa;
+  allDataClone.querySelector(".js-capital").textContent = piece.capital || "Unknown";
+  allDataClone.querySelector(".js-domain").textContent = piece.tld || "Unknown";
+  allDataClone.querySelector(".js-currencies").textContent = piece.currencies.UZS?.name || piece.fifa || "Unknown";
   allDataClone.querySelector(".js-language").textContent = piece.languages.eng?.trim() || piece.languages?.uzb ||
   piece.languages?.spa || piece.languages?.fra || piece.languages?.deu ||
   piece.languages?.ita || piece.languages?.por || piece.languages?.rus ||
@@ -143,6 +143,7 @@ function countyrAllRender(piece, node) {
   node.appendChild(docFrgAll);
   } 
   catch (error) {
+     console.log(error);
     ErrorImgFn();
   }
 }
@@ -198,6 +199,8 @@ async function getData(url) {
     ErrorImg.remove();
   } 
   catch (error) {
+    console.log(error);
+    
     ErrorImgFn();
   }
 }
